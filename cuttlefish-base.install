@@ -1,0 +1,15 @@
+post_install() {
+    if ! getent group cvdnetwork > /dev/null 2>&1
+    then
+        groupadd --system cvdnetwork
+    fi
+
+    # Create the kvm group when running inside a docker container.
+    if test -f /.dockerenv && ( ! getent group kvm > /dev/null 2>&1 )
+    then
+        groupadd --system kvm
+    fi
+    
+    echo ">> Group 'cvdnetwork' created. You may need to add your user to it:"
+    echo ">> sudo usermod -aG kvm,cvdnetwork,render \$USER"
+}
