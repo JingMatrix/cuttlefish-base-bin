@@ -1,7 +1,7 @@
 # Maintainer: JingMatrix <jingmatrix@gmail.com>
 pkgname=cuttlefish-base-bin
 _pkgname=cuttlefish-base
-pkgver=1.46.0
+pkgver=1.44.0
 pkgrel=1
 pkgdesc="Cuttlefish Android Virtual Device companion package (pre-compiled binary)"
 arch=('x86_64')
@@ -22,15 +22,17 @@ backup=(
 )
 install="${_pkgname}.install"
 
-# The PKGBUILD expects the .deb file to be manually placed in the same directory.
+_repo_url="https://us-apt.pkg.dev/projects/android-cuttlefish-artifacts/pool/android-cuttlefish"
+
+# Reference: https://us-apt.pkg.dev/projects/android-cuttlefish-artifacts/dists/android-cuttlefish/main/binary-amd64/Packages
 source=(
-  "${_pkgname}_${pkgver}_amd64.deb"
+  "${_repo_url}/${_pkgname}_${pkgver}_amd64_724d655f82d138a6285c2d276bc86f24.deb"
   "cuttlefish-host-resources.service"
 )
 
 sha256sums=(
-  'SKIP'
-  'SKIP'
+  'a997203a84003728848678af13967629234ad9dce00e8e40f16ea0a8168094df'
+  '816a26740fa85b6302b3d674a5e5be3ad2e35761bfae56fe6ddc77d15c90a1e5'
 )
 
 prepare() {
